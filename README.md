@@ -6,18 +6,18 @@ Terraform-managed AWS infrastructure for secure, serverless file uploads. The de
 
 ```mermaid
 flowchart LR
-    client[Client application]
-    waf[AWS WAF<br/>managed rules, SQLi rules,<br/>rate limit, body size limit]
-    api[API Gateway HTTP API<br/>POST /upload<br/>GET /files<br/>GET /files/{file_id}]
-    lambda[Lambda file processor<br/>Python 3.12, arm64<br/>X-Ray enabled]
-    secrets[Secrets Manager<br/>allowed types, max size,<br/>notification settings]
-    ddb[DynamoDB file metadata<br/>PK: file_id<br/>SK: uploaded_at<br/>GSI: UserIdIndex]
-    s3[S3 upload bucket<br/>private, versioned,<br/>KMS encrypted]
-    kmsS3[KMS key<br/>S3 and secrets]
-    kmsDdb[KMS key<br/>DynamoDB]
-    dlq[SQS dead letter queue]
-    cw[CloudWatch<br/>logs, dashboard, alarms]
-    sns[SNS email alerts]
+    client["Client application"]
+    waf["AWS WAF<br/>managed rules, SQLi rules<br/>rate limit, body size limit"]
+    api["API Gateway HTTP API<br/>POST /upload<br/>GET /files<br/>GET /files/:file_id"]
+    lambda["Lambda file processor<br/>Python 3.12, arm64<br/>X-Ray enabled"]
+    secrets["Secrets Manager<br/>allowed types, max size<br/>notification settings"]
+    ddb["DynamoDB file metadata<br/>PK: file_id<br/>SK: uploaded_at<br/>GSI: UserIdIndex"]
+    s3["S3 upload bucket<br/>private, versioned<br/>KMS encrypted"]
+    kmsS3["KMS key<br/>S3 and secrets"]
+    kmsDdb["KMS key<br/>DynamoDB"]
+    dlq["SQS dead letter queue"]
+    cw["CloudWatch<br/>logs, dashboard, alarms"]
+    sns["SNS email alerts"]
 
     client -->|API requests| waf
     waf --> api
